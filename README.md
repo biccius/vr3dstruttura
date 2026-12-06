@@ -49,50 +49,6 @@ must be installed on the phone (`https://<ip>:8795/ca.crt`). The CA in
 here too. On first run the script creates `dev/.venv` with `cryptography` and
 `qrcode`.
 
-## Training mode (Form 1)
-
-When the player enters, the **training menu** appears in front of them: a
-path of exercises inspired by LudoSport's Form 1, driven only by the saber
-(`js/game/ludo.js`, exercises in `js/game/ludo-esercizi.js`). It is also the
-first example of a level built on top of the Struttura.
-
-| gesture | effect |
-|---|---|
-| touch a tile with the blade tip (0.7 s) | selects the exercise; the blade is off, its trace is shown |
-| **roll** the saber around its axis (140 degrees) | ignites the blade and starts the selected exercise |
-| hit or touch a yellow box | answers the choices inside the exercise |
-| saber held low for 10 s | leaves the exercise and returns to the menu |
-| saber pointed at the floor for 10 s, in the menu | closes everything and returns to the start screen |
-
-Exercises: **ATTACCHI** (attacks - first cross: downward, upward, backhand,
-lateral cuts; second cross: diagonals and rising cuts), **PARATE** (parries,
-first to sixth, with a guide blade), **LEGATURE** (bindings, first and second,
-attacking or defending), **RIN E OTTO** (rotations, 40 s), **VELOCE** (ever
-shorter time, three mistakes allowed), **ASSALTO** (three bouts against a
-droid: OH = point, IH = advantage only).
-
-**DUELLO** (red tile) is the combat mode: five opponents of increasing level -
-Novizio, Allievo, Duellante, Campione, Maestro - and the last one wields a
-**double-bladed staff**. Each match has three bouts (a deciding bout on a
-tie); OH = point, IH = the opponent moves their blade off the centre for a
-while, DOPPIO (double hit) = no point. You can strike whenever you like: an
-opponent on guard parries with a probability that grows with the level and,
-if they parry, they counter; when they open up, a strike in the right
-direction always lands. The stronger ones feint and double up; the Maestro
-throws two strikes in a row, one per blade. After a defeat you can restart
-from the opponent who beat you. Levels are defined in the `AVVERSARI` table
-in `ludo-esercizi.js`.
-
-Names and structure follow the official Form 1 course programme; the
-**geometry** of cuts and parries (`TEC` table in `ludo-esercizi.js`) is a
-reconstruction, not the official method, and should be corrected there by
-someone who knows the Form. The phone does not measure translation: targets
-and opponent stay at a fixed distance (`game.dist`). Parameters are in the
-director's "Allenamento" group (`game.*`); `game.on` = 0 returns to the free
-room. Every choice, hit, parry and result is logged as a `ludo` event. The
-director sees the player but NOT the tiles, targets and opponent: those exist
-only on the player's page.
-
 ## Trying it on a PC only
 
     python dev/server.py            (port 8794)

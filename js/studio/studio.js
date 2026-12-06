@@ -89,7 +89,7 @@ function mondoIntero(d) {
   applicaMondo(null);
   editor.aggiorna(true); edOgg.aggiorna(true);
   if (aperta) { nota('replay: ambiente solo locale'); return; }
-  ['room', 'saber', 'player', 'view', 'debug', 'game', 'objs'].forEach(function (s) { pendenti[s] = { v: docV[s], fino: performance.now() + 1500 }; });
+  ['room', 'saber', 'player', 'view', 'debug', 'objs'].forEach(function (s) { pendenti[s] = { v: docV[s], fino: performance.now() + 1500 }; });
   if (tr) tr.pubblica('ct', JSON.stringify({ k: 'c', c: 'mondo', w: docV }));
 }
 

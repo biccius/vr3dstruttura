@@ -57,7 +57,7 @@ function emetti(m, scartabile) {
 function evento(nome, dati) { emetti(Object.assign({ k: 'e', t: tOra(), e: nome }, dati || {})); }
 
 /* ------------------------------------------------------------------- patch */
-var RE_PERCORSO = /^(room|saber|player|view|debug|game|objs)(\.[A-Za-z0-9]{1,24})?$/;
+var RE_PERCORSO = /^(room|saber|player|view|debug|objs)(\.[A-Za-z0-9]{1,24})?$/;
 function patch(p, v, da) {
   if (typeof p !== 'string' || !RE_PERCORSO.test(p) || v === undefined) return false;
   if (p === 'objs' && !Array.isArray(v)) return false;
@@ -78,7 +78,7 @@ function comando(m) {
     case 'marca': evento('marca', { txt: String(m.txt || '').slice(0, 80) }); break;
     case 'mondo':
       var d = VT.World.completa(m.w);
-      ['room', 'saber', 'player', 'view', 'debug', 'game', 'objs'].forEach(function (s) { patch(s, d[s], 'regia'); });
+      ['room', 'saber', 'player', 'view', 'debug', 'objs'].forEach(function (s) { patch(s, d[s], 'regia'); });
       break;
     case 'ping': evento('pong', { id: m.id }); break;
   }
@@ -265,7 +265,6 @@ function mostraVR() {
 
 function entra(modo) {
   st.modo = modo;
-  if (gioco) gioco.sbloccaAudio();          /* serve un gesto dell'utente: e' questo */
   testa.modo = modo === 'sim' ? 'sim' : 'sensori';
   if (modo !== 'ble') spada.modo = modo === 'sim' ? 'sim' : 'fissa';
   render.mono = Q.get('mono') === '1' || (modo === 'sim' && Q.get('stereo') !== '1');
@@ -297,7 +296,6 @@ function esci() {
   chiudiSessione('utente');
   st.inVR = false; st.contoFine = 0; contoEl.classList.remove('on');
   mostraInvito(false); spada.daRiallineare = false;
-  if (gioco) gioco.spegni();
   sim.ferma();
   if (spada.modo === 'ble' && window.SaberBLE) { try { SaberBLE.disconnect(); } catch (e) {} }
   if (window.screen && screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
@@ -308,14 +306,6 @@ function esci() {
   $('splash').classList.add('on');
   mostraUltima();
 }
-
-/* ------------------------------------------------------------- allenamento
-   Il gioco (js/game/ludo.js) vive nella scena e si comanda con la spada; qui
-   gli si danno la posa a ogni fotogramma e il modo di chiudere tutto. */
-var gioco = VT.Ludo ? new VT.Ludo({
-  sc: sc, evento: evento, doc: function () { return doc; },
-  fine: function () { setTimeout(esci, 0); }
-}) : null;
 
 /* ------------------------------------------------------------------- ciclo */
 var tPrec = 0, tRete = 0, tStat = 0, tMondo = 0, tHud = 0;
@@ -342,8 +332,7 @@ function fotogramma(nowMs) {
   spada.leggi(P.sq, P, nowMs);
 
   /* la lama esce e rientra in un quarto di secondo */
-  /* nell'allenamento la lama la comanda il gioco: spenta nel menu, esce col roll */
-  var vuole = gioco && gioco.attivo() ? (gioco.lama ? 1 : 0) : (doc.saber.on === 1 ? 1 : 0);
+  var vuole = doc.saber.on === 1 ? 1 : 0;
   if (P.ext !== vuole) P.ext = vuole > P.ext ? Math.min(1, P.ext + dt * 4) : Math.max(0, P.ext - dt * 4);
 
   if (haPrec && dt > 0) {
@@ -355,11 +344,6 @@ function fotogramma(nowMs) {
   VT.Pose.braccio(P, doc.player);
   riallineamento(nowMs);
   sc.posa(P, false);
-  if (gioco) {
-    /* pronto = dentro, countdown finito, spada viva e con l'avanti affidabile */
-    var pronto = !st.contoFine && (st.modo !== 'ble' || (spada.viva() && !spada.daRiallineare));
-    gioco.aggiorna(P, dt, nowMs, pronto);
-  }
   render.adatta(nowMs);
   render.disegna();
 
@@ -494,7 +478,7 @@ requestAnimationFrame(ciclo);
 /* per le prove da console e per i test automatici */
 window.VTPLAY = { st: st, P: P, sc: sc, render: render, testa: testa, spada: spada, sim: sim, reg: reg,
                   doc: function () { return doc; }, rete: function () { return tr; },
-                  patch: patch, entra: entra, esci: esci, fotogramma: fotogramma, ricentra: ricentra, gioco: gioco };
+                  patch: patch, entra: entra, esci: esci, fotogramma: fotogramma, ricentra: ricentra };
 
 if (Q.get('auto') === 'sim') entra('sim');
 })();

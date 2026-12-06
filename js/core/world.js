@@ -62,16 +62,6 @@ function predefinito() {
       trace: 0, traceSec: 2,      /* traccia della punta */
       marks: 1                    /* croce a terra sotto il giocatore, tacche orarie */
     },
-    /* allenamento (js/game/ludo.js): si comanda tutto con la spada */
-    game: {
-      on: 1,                      /* 1 = menu dell'allenamento, 0 = stanza libera */
-      holdSec: 10,                /* secondi di spada bassa per uscire / finire */
-      rollDeg: 140,               /* gradi di giro sull'asse per accendere la lama */
-      dist: 1.05,                 /* m: distanza di bersagli e avversario */
-      minVel: 1.6,                /* m/s della punta perche' un colpo conti */
-      guida: 1,                   /* 1 = lama-guida azzurra nelle parate */
-      suoni: 1
-    },
     objs: []                      /* { id, type, x, y, z, sx, sy, sz, ry, color } */
   };
 }
@@ -155,15 +145,6 @@ var SCHEMA = [
     ['view.prMin', 'risoluzione min', 'n', 0.5, 2, 0.125],
     ['view.adaptive', 'risoluzione adattiva', 'b'],
     ['view.fpsMin', 'fps minimi', 'n', 20, 90, 1]
-  ]],
-  ['Allenamento', [
-    ['game.on', 'allenamento attivo', 'b'],
-    ['game.holdSec', 'spada bassa per uscire s', 'n', 2, 20, 1],
-    ['game.rollDeg', 'giro per accendere gradi', 'n', 60, 360, 10],
-    ['game.dist', 'distanza bersagli m', 'n', 0.7, 1.6, 0.05],
-    ['game.minVel', 'velocita\' minima colpo m/s', 'n', 0.5, 6, 0.1],
-    ['game.guida', 'lama-guida nelle parate', 'b'],
-    ['game.suoni', 'suoni', 'b']
   ]],
   ['Debug', [
     ['debug.axes', 'terne di riferimento', 'b'],
