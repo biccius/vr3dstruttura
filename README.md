@@ -1,218 +1,243 @@
-# vr3dtest - la Struttura
+# vr3dStruttura - "la Struttura"
 
-Una stanza vuota per provare, registrare e guardare in diretta i movimenti
-del telefono (360 gradi) e della spada. Nessun nemico: e' il banco di prova e
-l'editor da cui far nascere i giochi.
+**A workbench for building VR game environments and levels, played with a
+Google Cardboard and an EVA01 lightsaber.**
 
-- `play.html` - il **giocatore**: telefono nel cardboard (con o senza spada
-  BLE) oppure PC in simulazione.
-- `studio.html` - la **regia**, su un altro PC o telefono: diretta, editor
-  dell'ambiente e della spada con effetto immediato, registrazioni, timeline.
-- `index.html` - ingresso con il nome della stanza.
+The Struttura ("the Structure") is an empty room where you design, test,
+record and watch live what a player does: the phone in a Google Cardboard
+tracks the head (full 360 degrees), and the EVA01 lightsaber streams its
+orientation over Bluetooth Low Energy. There are no enemies by default: it is
+the test bench and the editor from which games are born. Room, saber, player
+body, view and objects are all described by one live-editable document, so a
+director can reshape the environment while the player is inside it, record
+the session and replay it on a timeline.
 
-Giocatore e regia si trovano con lo stesso **nome di stanza** (`?stanza=...`).
+- `play.html` - the **player**: phone in the Cardboard (with or without the
+  BLE saber), or a PC in simulation mode.
+- `studio.html` - the **director**, on another PC or phone: live view,
+  environment and saber editor with immediate effect, recordings, timeline.
+- `index.html` - entry page where you pick the room name.
 
-## Avvio rapido: PC + telefono
+Player and director find each other through the same **room name**
+(`?stanza=...`).
 
-Doppio click su **`avvia.bat`** (oppure `avvia.bat nomestanza`):
+Hardware:
 
-1. parte il server su questo PC (http 8794 per il PC, https 8795 per il
-   telefono: senza https Chrome non da' i sensori);
-2. compare il **QR code** del giocatore, in console e nella pagina della
-   regia (pulsante "QR telefono"): inquadrandolo il telefono apre
-   `play.html` gia' nella stanza giusta;
-3. si apre la **regia** nel browser del PC.
+- any Android phone with Chrome (gyroscope required, Web Bluetooth for the
+  saber) and a **Google Cardboard**-style viewer;
+- the **EVA01 lightsaber** (ESP32-based firmware with an IMU streamed over
+  BLE). Without the saber the blade follows the simulation.
 
-Telefono e PC sulla stessa rete Wi-Fi. Al primo accesso Chrome avvisa del
-certificato (Avanzate -> Procedi); per il Bluetooth della spada serve la CA
-installata sul telefono (`https://<ip>:8795/ca.crt`). La CA in `dev/certs` e'
-copiata da `vr3dtrainer`: se era gia' installata, vale anche qui. Al primo
-avvio lo script crea `dev/.venv` con `cryptography` e `qrcode`.
+> The user interface and most identifiers are in Italian; the labels quoted
+> below are the ones you will see on screen.
 
-## Allenamento (Forma 1)
+## Quick start: PC + phone
 
-Entrando, davanti al giocatore compare il **menu dell'allenamento**: un
-percorso di esercizi ispirato alla Forma 1 di LudoSport, comandato solo con
-la spada (`js/game/ludo.js`, esercizi in `js/game/ludo-esercizi.js`).
+Double-click **`avvia.bat`** (or `avvia.bat roomname`):
 
-| gesto | effetto |
+1. a server starts on this PC (http on 8794 for the PC, https on 8795 for
+   the phone: without https Chrome does not expose the motion sensors);
+2. the player's **QR code** appears, both in the console and in the director
+   page ("QR telefono" button): scanning it opens `play.html` on the phone,
+   already in the right room;
+3. the **director** page opens in the PC browser.
+
+Phone and PC must be on the same Wi-Fi network. On first access Chrome warns
+about the certificate (Advanced -> Proceed); for the saber's Bluetooth the CA
+must be installed on the phone (`https://<ip>:8795/ca.crt`). The CA in
+`dev/certs` is shared with `vr3dtrainer`: if it is already installed, it works
+here too. On first run the script creates `dev/.venv` with `cryptography` and
+`qrcode`.
+
+## Training mode (Form 1)
+
+When the player enters, the **training menu** appears in front of them: a
+path of exercises inspired by LudoSport's Form 1, driven only by the saber
+(`js/game/ludo.js`, exercises in `js/game/ludo-esercizi.js`). It is also the
+first example of a level built on top of the Struttura.
+
+| gesture | effect |
 |---|---|
-| toccare una casella con la punta (0,7 s) | sceglie l'esercizio; la lama e' spenta, se ne vede la traccia |
-| **roll** della spada sul suo asse (140 gradi) | accende la lama e avvia l'esercizio scelto |
-| colpire o toccare un riquadro giallo | risponde alle scelte dentro l'esercizio |
-| spada bassa per 10 s | dall'esercizio torna al menu |
-| spada puntata a terra per 10 s, nel menu | chiude tutto e torna alla schermata iniziale |
+| touch a tile with the blade tip (0.7 s) | selects the exercise; the blade is off, its trace is shown |
+| **roll** the saber around its axis (140 degrees) | ignites the blade and starts the selected exercise |
+| hit or touch a yellow box | answers the choices inside the exercise |
+| saber held low for 10 s | leaves the exercise and returns to the menu |
+| saber pointed at the floor for 10 s, in the menu | closes everything and returns to the start screen |
 
-Esercizi: **ATTACCHI** (Prima Croce: fendente, montante, rovescio, laterali;
-Seconda Croce: diagonali e levanti), **PARATE** (dalla Prima alla Sesta, con
-lama-guida), **LEGATURE** (Prima e Seconda, in attacco o in difesa), **RIN E
-OTTO** (rotazioni, 40 s), **VELOCE** (sempre meno tempo, tre errori),
-**ASSALTO** (tre assalti col droide: OH = punto, IH = solo vantaggio).
+Exercises: **ATTACCHI** (attacks - first cross: downward, upward, backhand,
+lateral cuts; second cross: diagonals and rising cuts), **PARATE** (parries,
+first to sixth, with a guide blade), **LEGATURE** (bindings, first and second,
+attacking or defending), **RIN E OTTO** (rotations, 40 s), **VELOCE** (ever
+shorter time, three mistakes allowed), **ASSALTO** (three bouts against a
+droid: OH = point, IH = advantage only).
 
-**DUELLO** (casella rossa) e' la modalita' combattimento: cinque avversari
-di livello crescente - Novizio, Allievo, Duellante, Campione, Maestro - e
-l'ultimo ha il **bastone a due lame**. Ogni incontro e' di tre assalti (in
-parita' un assalto decisivo); OH = punto, IH = lui toglie la lama dal centro
-per un tempo, DOPPIO = nessun punto. Si puo' colpire quando si vuole:
-l'avversario in guardia para con una probabilita' che cresce col livello e,
-se para, risponde; quando si apre, il colpo nel verso giusto entra sempre. I
-piu' forti fanno finte e raddoppi; il Maestro porta due colpi di fila, uno
-per lama. Dopo una sconfitta si puo' ripartire dall'avversario che ha vinto.
-I livelli sono la tabella `AVVERSARI` in `ludo-esercizi.js`.
+**DUELLO** (red tile) is the combat mode: five opponents of increasing level -
+Novizio, Allievo, Duellante, Campione, Maestro - and the last one wields a
+**double-bladed staff**. Each match has three bouts (a deciding bout on a
+tie); OH = point, IH = the opponent moves their blade off the centre for a
+while, DOPPIO (double hit) = no point. You can strike whenever you like: an
+opponent on guard parries with a probability that grows with the level and,
+if they parry, they counter; when they open up, a strike in the right
+direction always lands. The stronger ones feint and double up; the Maestro
+throws two strikes in a row, one per blade. After a defeat you can restart
+from the opponent who beat you. Levels are defined in the `AVVERSARI` table
+in `ludo-esercizi.js`.
 
-Nomi e struttura vengono dal programma del corso ufficiale della Forma 1; la
-**geometria** di tagli e parate (tabella `TEC` in `ludo-esercizi.js`) e' una
-ricostruzione, non il metodo ufficiale: va corretta li' da chi conosce la
-Forma. Il telefono non misura gli spostamenti: bersagli e avversario stanno
-a distanza fissa (`game.dist`). I parametri sono nel gruppo "Allenamento"
-della regia (`game.*`); `game.on` = 0 torna alla stanza libera. Ogni scelta,
-colpo, parata e risultato finisce nel log come evento `ludo`. La regia vede
-il giocatore ma NON caselle, bersagli e avversario: quelli esistono solo
-sulla pagina del giocatore.
+Names and structure follow the official Form 1 course programme; the
+**geometry** of cuts and parries (`TEC` table in `ludo-esercizi.js`) is a
+reconstruction, not the official method, and should be corrected there by
+someone who knows the Form. The phone does not measure translation: targets
+and opponent stay at a fixed distance (`game.dist`). Parameters are in the
+director's "Allenamento" group (`game.*`); `game.on` = 0 returns to the free
+room. Every choice, hit, parry and result is logged as a `ludo` event. The
+director sees the player but NOT the tiles, targets and opponent: those exist
+only on the player's page.
 
-## Provarlo sul solo PC
+## Trying it on a PC only
 
-    python dev/server.py            (porta 8794)
+    python dev/server.py            (port 8794)
 
-Poi `http://localhost:8794/studio.html` in una finestra e
-`http://localhost:8794/play.html` in un'altra, "SIMULAZIONE (PC)".
-Senza server (pagine aperte da un hosting statico) le due pagine si parlano
-lo stesso, ma solo fra schede dello stesso browser.
+Then open `http://localhost:8794/studio.html` in one window and
+`http://localhost:8794/play.html` in another, choosing "SIMULAZIONE (PC)".
+Without the server (pages served from static hosting) the two pages still
+talk to each other, but only between tabs of the same browser.
 
-Comandi della simulazione: trascina = testa, Maiusc+trascina o tasto destro =
-spada, WASD = cammina, frecce = testa, IJKL = spada, Q/E = rollio, R =
-ricentra. I gesti programmati (giro360, fendente, otto...) si lanciano dal
-riquadro in alto o dalla regia (scheda MISURE).
+Simulation controls: drag = head, Shift+drag or right button = saber,
+WASD = walk, arrows = head, IJKL = saber, Q/E = roll, R = recenter.
+Scripted gestures (360 turn, downward cut, figure eight...) can be launched
+from the top panel or from the director ("MISURE" tab).
 
-## Pubblicare (FTP, cPanel + PHP)
+## Publishing (FTP, cPanel + PHP)
 
-Si carica **tutta la cartella** cosi' com'e', tranne `dev/` e `.git/`.
-Nessuna build, nessun processo da tenere acceso.
+Upload **the whole folder** as is, except `dev/` and `.git/`.
+No build step, no process to keep running.
 
-1. `data/` deve essere scrivibile da PHP (di solito lo e' gia'; altrimenti
-   permessi 755 o 775 dal File Manager).
-2. In `api/config.php` si puo' impostare `$VT_CHIAVE`: da quel momento le
-   pagine vanno aperte con `?k=<chiave>` e nessun altro legge o scrive.
-3. Serve **https**: senza, Chrome non da' ne' i sensori ne' il Bluetooth.
-4. Controllo: `https://.../vr3dtest/api/relay.php?ping=1` deve rispondere
+1. `data/` must be writable by PHP (usually it already is; otherwise set
+   permissions to 755 or 775 from the File Manager).
+2. In `api/config.php` you can set `$VT_CHIAVE`: from then on pages must be
+   opened with `?k=<key>` and nobody else can read or write.
+3. **https** is required: without it Chrome provides neither the sensors nor
+   Bluetooth.
+4. Check: `https://.../vr3dtest/api/relay.php?ping=1` must answer
    `{"ok":1,...,"scrivibile":1}`.
 
-`api/relay.php` NON e' stato provato su un server vero (su questo PC non c'e'
-PHP): e' stato scritto in parallelo a `dev/server.py`, che invece e' provato.
-Al primo caricamento va verificato il punto 4 e una diretta di prova.
+`api/relay.php` has NOT been tested on a real server (there is no PHP on the
+development PC): it was written alongside `dev/server.py`, which is tested.
+On first upload, verify step 4 and run a test live session.
 
-## Come e' fatto
+## How it works
 
-Un solo modello dati attraversa tutto.
+A single data model runs through everything.
 
-- **Documento mondo** (`js/core/world.js`): stanza, spada, giocatore, vista,
-  debug, oggetti. Una modifica e' una patch `{p:'saber.len', v:0.9}`.
-- **Posa** (`js/core/pose.js`): 18 numeri per fotogramma - testa, occhi,
-  spada e mano nella stanza, lama, velocita' angolare, busto.
-- **Flusso**: righe JSON (`m` intestazione, `w` mondo, `p` patch, `f` posa,
-  `e` evento, `s` statistiche). Le stesse righe vanno alla regia e nel log:
-  la registrazione e' la diretta, e viceversa.
+- **World document** (`js/core/world.js`): room, saber, player, view, debug,
+  objects. A change is a patch `{p:'saber.len', v:0.9}`.
+- **Pose** (`js/core/pose.js`): 18 numbers per frame - head, eyes, saber and
+  hand in the room, blade, angular velocity, torso.
+- **Stream**: JSON lines (`m` header, `w` world, `p` patch, `f` pose,
+  `e` event, `s` statistics). The same lines go to the director and to the
+  log: the recording is the live stream, and vice versa.
 
 ```
-sensori / spada BLE / simulazione            js/input/
-        -> posa (+ modello del braccio)      js/core/pose.js
-        -> scena three.js -> stereo          js/core/scene.js, render.js
+sensors / BLE saber / simulation             js/input/
+        -> pose (+ arm model)                js/core/pose.js
+        -> three.js scene -> stereo          js/core/scene.js, render.js
         -> log (IndexedDB, .jsonl)           js/rec/recorder.js
-        -> trasporto 'st'  ----------------> regia: Sessione -> scena, timeline
-           trasporto 'ct'  <---------------- regia: patch e comandi
+        -> transport 'st'  ----------------> director: session -> scene, timeline
+           transport 'ct'  <---------------- director: patches and commands
 ```
 
-Il **trasporto** (`js/net/transport.js`) e' un'interfaccia con due
-implementazioni: `locale` (BroadcastChannel) e `http` (`api/relay.php`: un
-file in append per canale, lettura in long-poll; il file del canale `st` e'
-gia' la registrazione e viene archiviato in `data/rec/` a ogni nuova
-sessione). Un WebSocket futuro e' un terzo oggetto con gli stessi metodi.
+The **transport** (`js/net/transport.js`) is an interface with two
+implementations: `locale` (BroadcastChannel) and `http` (`api/relay.php`: one
+append-only file per channel, read with long polling; the `st` channel file
+is already the recording and is archived into `data/rec/` at every new
+session). A future WebSocket would be a third object with the same methods.
 
-La **posizione della mano** non arriva dalla spada (che manda solo
-l'orientamento): la ricava `VT.Pose.braccio` da come un braccio terrebbe la
-spada in quell'assetto. Presa a pugno DIAGONALE (l'elsa attraversa il palmo
-dal mignolo, vicino al polso, alla base dell'indice); il polso si piega solo
-entro i limiti veri, separati per flessione/estensione e deviazione verso
-pollice/mignolo (`player.wristFlex/Ext/Rad/Uln`); oltre, gira l'avambraccio.
-Il **gomito** e' una cerniera: spalla e polso fissati, il gomito sta sul
-cerchio permesso dalle lunghezze di braccio e avambraccio, con la punta in
-fuori, in basso e un po' indietro (in avanti se la mano sale sopra la
-spalla), piega al massimo 145 gradi; polso e gomito si aggiustano a vicenda
-per qualche passo e il polso resta nei suoi limiti. Un busto ellittico
-impedisce a mano e gomito di entrarci: la mano portata dall'altra parte
-passa davanti al petto. I numeri sono nel documento (`player.*`) e si
-regolano dal vivo.
-Il braccio e' un pezzo unico dalla spalla al polso, senza tagli piatti:
-tronchi aperti e giunture sferiche. `player.body` = 1 disegna anche spalle
-e petto (del colore della manica), cosi' guardando in basso il braccio e'
-attaccato a un corpo.
+The **hand position** does not come from the saber (which only sends its
+orientation): `VT.Pose.braccio` derives it from how an arm would hold the
+saber in that attitude. DIAGONAL fist grip (the hilt crosses the palm from
+the little finger, near the wrist, to the base of the index finger); the
+wrist bends only within real limits, separate for flexion/extension and
+radial/ulnar deviation (`player.wristFlex/Ext/Rad/Uln`); beyond that, the
+forearm rotates. The **elbow** is a hinge: with shoulder and wrist fixed, the
+elbow lies on the circle allowed by the upper arm and forearm lengths,
+pointing outwards, down and slightly back (forwards if the hand rises above
+the shoulder), bending at most 145 degrees; wrist and elbow adjust each other
+for a few iterations and the wrist stays within its limits. An elliptical
+torso keeps hand and elbow out of the body: a hand carried to the other side
+passes in front of the chest. All numbers live in the document (`player.*`)
+and can be tuned live.
+The arm is a single piece from shoulder to wrist, with no flat cuts: open
+tubes and spherical joints. `player.body` = 1 also draws shoulders and chest
+(in the sleeve colour), so looking down the arm is attached to a body.
 
-**Mano e braccio** si vedono con `player.hands` = 1 (giocatore e regia); a 0
-resta solo la spada nello spazio. La mano e' figlia della spada, quindi la
-presa non scivola; braccio e avambraccio uniscono spalla, gomito e polso.
+**Hand and arm** are shown with `player.hands` = 1 (player and director); at
+0 only the saber remains in space. The hand is a child of the saber, so the
+grip never slips; upper arm and forearm join shoulder, elbow and wrist.
 
-**Riallineamento**: con `player.recenter` = 1, la lama tenuta puntata in
-avanti (entro 15 gradi dall'orizzonte, entro 45 dallo sguardo, ferma) per
-`player.recenterSec` secondi riallinea la spada allo sguardo. Un anello verde
-davanti agli occhi si riempie durante la tenuta. Con la spada vera chiama
-`SaberBLE.recenter()`; il gesto interno dei moduli BLE e' sospeso, cosi' il
-comando e' uno solo e si regola dalla regia.
+**Recentering**: with `player.recenter` = 1, holding the blade pointed forward
+(within 15 degrees of the horizon, within 45 of the gaze, steady) for
+`player.recenterSec` seconds realigns the saber to the gaze. A green ring in
+front of the eyes fills up while holding. With the real saber it calls
+`SaberBLE.recenter()`; the BLE modules' own gesture is disabled, so there is
+a single command, tunable from the director.
 
-**Zero della spada e colpi al contrario**: allo scadere del countdown lo zero
-e' affidabile solo con la lama tenuta in mano, orizzontale e puntata avanti.
-Con la spada appoggiata o verticale l'avanti puo' venire girato anche di
-180 gradi: la lama disegnata finisce dietro e i fendenti si vedono al
-contrario (registrazione `prova_20261114_175317`: 175 gradi). In quel caso nel
-visore compare **PUNTA LA LAMA AVANTI**: la tenuta e' quella di
-`player.recenterSec`, con soglie piu' larghe, e l'avviso sparisce al primo
-riallineamento. L'evento `avanti_spada` nel log riporta il metodo dello zero
-(`zero`: lama, presa, nessuno).
+**Saber zero and reversed strikes**: when the countdown ends, the zero is
+reliable only with the blade held in hand, horizontal and pointing forward.
+With the saber resting or vertical, "forward" can end up rotated by as much
+as 180 degrees: the drawn blade ends up behind and cuts appear reversed
+(recording `prova_20261114_175317`: 175 degrees). In that case the viewer
+shows **PUNTA LA LAMA AVANTI** ("point the blade forward"): the hold is the
+same as `player.recenterSec`, with wider thresholds, and the warning
+disappears at the first realignment. The `avanti_spada` event in the log
+reports how the zero was obtained (`zero`: lama, presa, nessuno - blade,
+grip, none).
 
-**Stereo nel cardboard**: come negli altri vr3d*, `view.shift` = -109 px
-(allineamento: negativo avvicina le due immagini, separazione dei centri =
-larghezza/2 + shift), `view.fov` = 104, `view.ipd` = 0.064 m (profondita',
-come `vr_distance_px` 70). Si regolano dal vivo dalla regia, gruppo "Vista".
-I documenti salvati prima (shift 0, fov 95) vengono portati ai nuovi valori.
+**Cardboard stereo**: as in the other vr3d* projects, `view.shift` = -109 px
+(alignment: negative brings the two images closer, centre separation =
+width/2 + shift), `view.fov` = 104, `view.ipd` = 0.064 m (depth, equivalent to
+`vr_distance_px` 70). They can be tuned live from the director, "Vista"
+group. Documents saved earlier (shift 0, fov 95) are migrated to the new
+values.
 
-I moduli `js/vendor/saber-ble/` sono **copiati** da `vr3dtrainer_web` senza
-modifiche (connessione, calibrazione, fusione, countdown);
-`js/vendor/param-schema.js` e `saber_config.txt` sono estratti dallo stesso
-progetto. Per riallinearli: ricopiare la cartella e rigenerare lo schema.
+The `js/vendor/saber-ble/` modules are **copied** unchanged from
+`vr3dtrainer_web` (connection, calibration, fusion, countdown);
+`js/vendor/param-schema.js` and `saber_config.txt` are extracted from the
+same project. To realign them: copy the folder again and regenerate the
+schema.
 
-## Prestazioni (telefono nel visore)
+## Performance (phone in the viewer)
 
-- stanza in `MeshBasicMaterial`, nessuna luce calcolata per pixel, nessuna
-  ombra vera (l'ombra della lama e' un nastro a terra), niente allocazioni
-  nel ciclo dei fotogrammi;
-- antialias spento sugli schermi ad alta densita', risoluzione adattiva
+- room in `MeshBasicMaterial`, no per-pixel lighting, no real shadows (the
+  blade's shadow is a ribbon on the floor), no allocations in the frame loop;
+- antialiasing off on high-density screens, adaptive resolution
   (`view.prMax`, `view.prMin`, `view.fpsMin`);
-- una patch ricostruisce solo la sezione toccata;
-- in rete vanno 30 pose/s (`?hz=`) raggruppate ogni 100 ms; se la rete non
-  tiene il passo si perdono pose vecchie, mai patch o eventi. Il log sul
-  telefono resta completo (una posa per fotogramma).
+- a patch rebuilds only the section it touches;
+- 30 poses/s go over the network (`?hz=`), batched every 100 ms; if the
+  network cannot keep up, old poses are dropped, never patches or events.
+  The log on the phone stays complete (one pose per frame).
 
-Se serve alleggerire: `room.horizon` 0, `saber.glow` 0, `saber.trail` 0,
+To lighten the load: `room.horizon` 0, `saber.glow` 0, `saber.trail` 0,
 `view.prMax` 1.
 
-## Parametri dell'indirizzo
+## URL parameters
 
-| pagina | parametro | |
+| page | parameter | |
 |---|---|---|
-| tutte | `stanza=nome` | unisce giocatore e regia |
-| tutte | `net=auto\|http\|locale\|off` | trasporto (auto: server se c'e') |
-| tutte | `k=chiave` | se `$VT_CHIAVE` e' impostata |
-| play | `hz=30` | pose al secondo in rete |
-| play | `mono=1`, `stereo=1` | forza la vista |
-| play | `grezzi=1` | alpha/beta/gamma dei sensori nel log |
-| play | `auto=sim` | entra subito in simulazione |
-| studio | `apri=<sid>` | apre una registrazione di questo browser |
-| studio | `rec=<nome>` | apre una registrazione del server |
+| all | `stanza=name` | joins player and director in the same room |
+| all | `net=auto\|http\|locale\|off` | transport (auto: server if available) |
+| all | `k=key` | if `$VT_CHIAVE` is set |
+| play | `hz=30` | poses per second over the network |
+| play | `mono=1`, `stereo=1` | forces the view mode |
+| play | `grezzi=1` | raw sensor alpha/beta/gamma in the log |
+| play | `auto=sim` | enters simulation immediately |
+| studio | `apri=<sid>` | opens a recording stored in this browser |
+| studio | `rec=<name>` | opens a recording stored on the server |
 
-## Limiti noti
+## Known limitations
 
-- Con la spada vera e sul telefono vero non e' ancora stato provato: fin qui
-  solo simulazione su PC (giocatore + regia, trasporto http e locale).
-- La posizione del giocatore nella stanza e' fissa (`player.x/z`) o mossa
-  dalla simulazione: il telefono non misura gli spostamenti.
-- Il "ritardo" mostrato in regia confronta gli orologi dei due dispositivi:
-  per una misura vera usare "misura ritardo" (andata e ritorno).
+- Not yet tested with the real saber and a real phone: so far only PC
+  simulation (player + director, http and local transport).
+- The player's position in the room is fixed (`player.x/z`) or moved by the
+  simulation: the phone does not measure translation.
+- The "delay" shown in the director compares the two devices' clocks: for a
+  real measurement use "misura ritardo" (round trip).
