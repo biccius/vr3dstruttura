@@ -1,4 +1,4 @@
-# vr3dStruttura - "la Struttura"
+# vr3dstruttura
 
 **A workbench for building VR game environments and levels, played with a
 Google Cardboard and an EVA01 lightsaber.**
