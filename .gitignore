@@ -1,0 +1,7 @@
+data/live/
+data/rec/
+__pycache__/
+*.bak
+dev/certs/
+dev/.venv/
+.backup/

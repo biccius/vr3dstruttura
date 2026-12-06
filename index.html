@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0e13">
+<title>VR3D Test</title>
+<link rel="stylesheet" href="css/base.css">
+<style>body { overflow: auto; }</style>
+</head>
+<body>
+<div class="splash on" style="position:static;min-height:100%">
+  <h1>VR3D TEST</h1>
+  <div class="sotto">La Struttura: una stanza vuota dove provare, registrare e guardare in diretta i movimenti di testa e spada.</div>
+
+  <div class="scheda">
+    <h2>Stanza</h2>
+    <div class="campo"><input type="text" id="inStanza" maxlength="32" autocomplete="off" spellcheck="false">
+      <span id="rete" class="muto">rete: ...</span></div>
+    <p>Giocatore e regia si trovano con lo stesso nome di stanza.</p>
+  </div>
+
+  <div class="scheda">
+    <h2>Giocatore</h2>
+    <div class="riga"><a class="btn primo" id="lPlay" href="play.html">APRI IL GIOCATORE</a></div>
+    <p>Sul telefono nel visore (con o senza spada), oppure sul PC in simulazione.</p>
+  </div>
+
+  <div class="scheda">
+    <h2>Regia</h2>
+    <div class="riga"><a class="btn primo" id="lStudio" href="studio.html">APRI LA REGIA</a></div>
+    <p>Su un altro PC o telefono: diretta, editor dell'ambiente e della spada, registrazioni e timeline.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var Q = new URLSearchParams(location.search), k = Q.get('k') || '';
+  function pulisci(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32) || 'prova'; }
+  var stanza = 'prova';
+  try { stanza = pulisci(Q.get('stanza') || localStorage.getItem('vr3dtest.stanza')); } catch (e) {}
+  var inS = document.getElementById('inStanza');
+  function aggiorna() {
+    stanza = pulisci(inS.value); inS.value = stanza;
+    try { localStorage.setItem('vr3dtest.stanza', stanza); } catch (e) {}
+    var q = '?stanza=' + stanza + (k ? '&k=' + encodeURIComponent(k) : '');
+    document.getElementById('lPlay').href = 'play.html' + q;
+    document.getElementById('lStudio').href = 'studio.html' + q;
+  }
+  inS.value = stanza; inS.addEventListener('input', aggiorna); aggiorna();
+  fetch('api/relay.php?ping=1' + (k ? '&k=' + encodeURIComponent(k) : ''), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (j) { document.getElementById('rete').textContent = j.scrivibile ? 'rete: server pronto' : 'rete: la cartella data/ non e\' scrivibile'; })
+    .catch(function () { document.getElementById('rete').textContent = 'rete: nessun server, solo fra schede di questo browser'; });
+})();
+</script>
+</body>
+</html>

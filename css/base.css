@@ -1,0 +1,51 @@
+/* vr3dtest - stile comune. Scuro e piatto: e' uno strumento, non una vetrina. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #0b0e13; color: #cfd8e3; overflow: hidden;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+a { color: #6cc4ff; }
+button, select, input { font: inherit; color: inherit; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; border-radius: 6px; cursor: pointer; user-select: none;
+  background: #18202b; border: 1px solid #2c3a4b; color: #dbe6f2; text-decoration: none;
+}
+.btn:hover { background: #1f2a38; border-color: #3d5068; }
+.btn:active { background: #27384b; }
+.btn.primo { background: #0f5f8f; border-color: #2a8fc7; color: #fff; }
+.btn.primo:hover { background: #1474ad; }
+.btn.acceso { background: #0f5f8f; border-color: #2a8fc7; color: #fff; }
+.btn.rosso { border-color: #a33; color: #ffb4b4; }
+.btn.mini { padding: 3px 8px; font-size: 12px; }
+.btn[disabled] { opacity: .45; cursor: default; }
+
+.muto { color: #7c8b9c; }
+.mono { font-family: ui-monospace, Consolas, monospace; }
+
+/* ---------- splash / pagine di ingresso ---------- */
+.splash {
+  position: fixed; inset: 0; z-index: 20; overflow: auto;
+  display: none; flex-direction: column; align-items: center; padding: 28px 16px 40px;
+  background: radial-gradient(ellipse at 50% 0%, #17202c 0%, #0b0e13 70%);
+}
+.splash.on { display: flex; }
+.splash h1 { font-size: clamp(20px, 5vw, 30px); letter-spacing: .12em; font-weight: 600; color: #f1f6fb; }
+.splash .sotto { color: #7c8b9c; margin: 6px 0 22px; text-align: center; max-width: 560px; }
+.scheda {
+  width: 100%; max-width: 560px; margin-top: 12px; padding: 14px 16px;
+  background: #121821; border: 1px solid #222d3a; border-radius: 10px;
+}
+.scheda h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #8fa3b8; margin-bottom: 10px; }
+.scheda p { color: #93a3b5; font-size: 13px; margin-top: 8px; }
+.riga { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.campo { display: flex; align-items: center; gap: 8px; }
+.campo input[type=text], .campo select {
+  background: #0b0f15; border: 1px solid #2c3a4b; border-radius: 6px; padding: 7px 9px; min-width: 0; width: 150px;
+}
+.avviso { color: #ffcf8a; font-size: 13px; margin-top: 8px; }
+#sb-start-host { width: 100%; }
+#sb-start-host .sb-start { margin-top: 4px; }
